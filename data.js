@@ -12,6 +12,7 @@ app:{link:'https://m.site.naver.com/1C45L',stores:{ios:'https://apps.apple.com/k
 cta:'이 조합으로 골라줘',tasteKey:'taste',luckKey:'when',luckTitle:'뿌링이가 알려 주는 오늘의 치킨 운세',
 // 결과가 나올 때 뿌링이가 마법의 뿌링뿌링 가루를 뿌리는 연출
 saju:{seer:'g_basic',who:'뿌링이 도사가 풀어 본',title:'오늘의 치킨 운세',wait:'뿌링이 도사가 오늘의 치킨 운세를 보는 중',stamp:'大吉',stampSub:'맛운',stampLabel:'맛운 대길',bars:['식욕운','만족운','웃음운'],fine:'재미로 보는 운세예요',pairDef:'콜라 한 잔'},
+stk:{dir:'stk/',title:'뿌링이 스티커',lead:'고른 치킨을 친구에게 자랑해 보세요!',file:'뿌링이 스티커.gif'},
 persona:{tag:'치킨 성향',ask:'나의 치킨 성향은?',
  crisp:['바삭 소리에 진심인 원칙주의자','sweet',{beer:'맥주는 핑계, 사실 튀김옷 부서지는 소리 들으러 온 거 다 알아요.',family:'‘아무거나’라더니 결국 바삭한 거 아니면 손도 안 대는 타입.',night:'야식이어도 눅눅한 건 절대 용납 못 하는 까다로운 미식가.',none:'눅눅함은 죄라고 믿는 바삭 원리주의자.'}],
  sweet:['단짠 없인 못 사는 직진파','crisp',{beer:'안주 고른다더니 디저트 고르는 중. 단짠 앞에선 고민이 없죠.',family:'가족 메뉴라면서 결국 내 입맛대로 밀어붙이는 직진파.',night:'‘조금만 먹어야지’는 첫 조각에서 이미 거짓말이 됐어요.',none:'달고 짠 거 앞에서는 결정이 3초면 끝나는 타입.'}],
