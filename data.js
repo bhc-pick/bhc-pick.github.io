@@ -33,10 +33,11 @@ T:{crisp:'바삭·담백',sweet:'단짠·시즈닝',hot:'매콤·양념',cheese:
 Q:[
 {k:'ppl',lab:'인원',h:'몇 분이 드세요?',g:'출발할게요! 먼저 인원을 알려 주세요.',o:[['solo','혼밥·1인','혼자 든든하게','user1'],['two','둘이서','둘이 나눠 먹게','user2'],['party','3~4인 파티','여럿이 푸짐하게','user3']]},
 {k:'taste',lab:'맛/결',h:'어떤 맛이 당기세요?',g:'전방에 맛 갈림길! 사진 보고 고르세요.',o:[['crisp','바삭·담백','후라이드, 콰삭킹','fried'],['sweet','단짠·시즈닝','뿌링클, 골드킹, 맛초킹','bburinkle'],['hot','매콤·양념','알싹킹, 레드킹, 양념킹','red'],['cheese','치즈·고소','모짜, 치즈 시즈닝','mozza']]},
-{k:'when',lab:'상황',h:'어떤 자리예요?',g:'거의 다 왔어요. 상황만 고르면 끝!',o:[['beer','맥주 안주','시원한 한잔과','beer'],['family','아이·가족','덜 맵고 편하게','family'],['night','야식','늦은 밤 출출할 때','moon']]}],
+{k:'when',lab:'상황',h:'어떤 자리예요?',g:'거의 다 왔어요. 어떤 자리인지 알려 주세요.',o:[['beer','맥주 안주','시원한 한잔과','beer'],['family','아이·가족','덜 맵고 편하게','family'],['night','야식','늦은 밤 출출할 때','moon']]},
+{k:'side',lab:'사이드',h:'사이드도 같이 드실래요?',g:'마지막이에요! 곁들일 사이드를 고르면 조합 완성.',o:[['potato','감자튀김','웨지·케이준·콰삭감자','fries'],['ball','치즈볼','쫄깃한 치즈볼','ball'],['tteok','떡볶이','가래떡·분모자로제','tteok'],['meal','밥·빵','맛초킹라이스·크리스피번','rice'],['none','치킨만','사이드 없이','drum']]}],
 score(x,a){let s=x.t[a.taste]?x.t[a.taste]*8:-99;
   if(x.w.includes(a.when))s+=4;if(a.when==='family')s-=x.heat*6;
-  if(a.ppl==='party'&&x.party)s+=3;if(a.ppl==='solo'&&x.p.some(o=>o[0]==='boneless'))s+=1;return s},
+  if(a.ppl==='party'&&x.party)s+=3;if(a.ppl==='solo'&&x.p.some(o=>o[0]==='boneless'))s+=1;return s+(x.pri||0)},
 pickOpt:(x,a)=>(a.ppl==='solo'||a.when==='family')&&x.p.some(o=>o[0]==='boneless')?'boneless':x.p[0][0],
 plan(x,a){const fam=a.taste&&x.t[a.taste]?a.taste:Object.entries(x.t).filter(e=>e[0]!=='new').sort((p,q)=>q[1]-p[1])[0][0],SD=PICK.SD;
   const bone=x.p.some(o=>o[0]==='boneless');
@@ -44,7 +45,8 @@ plan(x,a){const fam=a.taste&&x.t[a.taste]?a.taste:Object.entries(x.t).filter(e=>
     :a.ppl==='solo'?'혼자 드시거나 잔뼈 처리가 귀찮다면 순살 추천':a.when==='family'?'아이와 함께라면 뼈 걱정 없는 순살 추천'
     :a.ppl==='party'?'여럿이 나눠 드시면 부위가 골고루 담긴 뼈(한 마리)가 무난해요.':'뼈째 뜯는 맛이 좋으면 뼈, 간편하게 드시려면 순살을 고르세요.';
   const inc=x.inc||[],sauces=PICK.SC[fam].filter(k=>!inc.includes(k)).slice(0,2);
-  return {note,inc:inc.map(k=>SD[k]?SD[k][0]:k).join(' · '),sauces,sideTitle:x.st||'사이드 추천',sides:x.s||PICK.SR[fam],
+  const base=x.s||PICK.SR[fam],grp=PICK.SG[a.side],auto=grp?(grp.find(k=>base.includes(k))||(a.side==='meal'&&/킹/.test(x.n)?'rice':grp[0])):null,sides=auto?[auto,...base.filter(k=>k!==auto)].slice(0,3):base;
+  return {note,inc:inc.map(k=>SD[k]?SD[k][0]:k).join(' · '),sauces,sideTitle:x.st||'사이드 추천',sides,auto,
     tipTitle:'드시기 전에 알아 두세요',tips:[['조합 팁',PICK.TIP[fam]],['배달·포장','도착 후 5분 내 뚜껑을 살짝 열어 수분을 빼면 바삭함이 덜 죽어요.']]}},
 // 주문 메모: [bhc PICK] {메인} ({뼈/순살}) + {사이드} / 요청메모: {소스·맵기 팁}
 memo(x,a,o,add){const SD=PICK.SD,sd=add.filter(k=>SD[k][3]!=='sauce').map(k=>SD[k][0]),sc=add.filter(k=>SD[k][3]==='sauce').map(k=>SD[k][0]);
@@ -66,7 +68,7 @@ M:[
 {id:'red',n:'레드킹',e:'청·홍고추 올린 매운 치킨',d:'청·홍고추를 올려 맛있게 매워요.',p:P(21000,23000,23000),heat:2,t:{hot:3},w:'beer night'},
 {id:'hotfried',n:'핫후라이드',e:'매콤한 후라이드',d:'바삭하고 고소한 치킨에 매콤함을 더했어요. 작은 조각 ‘바삭클’(18,000원, 순살 22,000원)도 있어요.',p:P(21000,0,23000),heat:2,t:{hot:3,crisp:2},w:'beer'},
 {id:'chili',n:'스윗칠리킹',e:'새콤달콤 칠리 양념치킨',d:'달콤 칠리 소스를 얇게 입혀 양념인데도 바삭해요. 후라이드와 반반(22,900원)도 돼요.',p:P(21900,24900,24900),heat:1,t:{hot:2,sweet:2},w:'night beer'},
-{id:'kwasak',n:'콰삭킹',e:'소리까지 바삭한 후라이드',d:'차원이 다른 바삭한 소리와 식감이에요.',p:P(21000,23000,23000),heat:0,t:{crisp:3,cheese:1},w:'beer family',inc:['hab'],s:['kgam','rose','muu'],st:'메뉴판 추천 조합 ‘크리스피 PICK’'},
+{id:'kwasak',pri:3,n:'콰삭킹',e:'소리까지 바삭한 후라이드',d:'차원이 다른 바삭한 소리와 식감이에요.',p:P(21000,23000,23000),heat:0,t:{crisp:3,cheese:1},w:'beer family',inc:['hab'],s:['kgam','rose','muu'],st:'메뉴판 추천 조합 ‘크리스피 PICK’'},
 {id:'fried',n:'해바라기 후라이드',e:'누구나 좋아하는 기본 후라이드',d:'해바라기유로 튀겨 바삭하고 고소해요. 양념킹과 반반(22,900원, 순살 25,900원)도 돼요.',p:P(20000,23000,23000),heat:0,t:{crisp:3,cheese:1},w:'family beer',party:1},
 {id:'talk',n:'콰삭톡',e:'가루 뿌려 먹는 바삭 치킨',d:'스윗 칠리, 버터 비스킷, 트리플 페퍼 세 가지 가루를 톡톡 뿌려 드세요.',p:P(23000,25000,25000),heat:0,t:{crisp:2,sweet:2},w:'family night',inc:['시즈닝 3종'],party:1},
 {id:'half',n:'콰삭킹반 콰삭양념킹반',e:'바삭 반, 양념 반',d:'양념을 버무리지 않고 뿌려서 바삭한 식감이 그대로예요.',p:[['whole','한 마리','하나',23500,'뼈']],heat:0,t:{crisp:3,hot:2,sweet:1},w:'family beer',party:1},
@@ -74,6 +76,7 @@ M:[
 // 곁들임·소스: [이름, 설명, 가격, 묶음(같은 묶음은 하나만), 주문할 때 말]
 SD:{rice:['맛초킹라이스','식사로 든든하게',4000],muu:['치킨무','입가심으로',1000],wedge:['웨지감자','두툼한 감자튀김',6000],cajun:['케이준프라이','양념 감자튀김',4000],dal:['달콤바삭치즈볼','쫄깃한 치즈볼 5개',5500],cb:['뿌링치즈볼','가루 뿌린 치즈볼 5개',6500],tteok:['가래떡떡볶이','통통한 떡볶이',6900],rose:['분모자로제떡볶이','부드러운 크림 떡볶이',6000],pg:['뿌링감자','가루 뿌린 감자튀김',5000],bun:['크리스피번','뿌링클·밀크·바나나 중 하나',5500],kgam:['콰삭감자','소리까지 바삭한 감자',6900],
  hab:['스윗하바네로소스','매콤하고 달콤한 소스',1500,'sauce'],must:['머스타드소스','톡 쏘는 겨자 소스',500,'sauce'],yangs:['양념소스','달콤한 양념 소스',500,'sauce'],hby:['허니버터요거트소스','새콤달콤 요거트 소스',1500,'sauce'],pa:['파싹소스','대파·청양고추 크림 소스',1500,'sauce'],maep:['맵싸소스','불향 매운맛에 달콤함',1500,'sauce'],ara:['아라비아따딥','매콤한 토마토 딥',1500,'sauce'],olive:['그린올리브딥','올리브 크림 딥',1500,'sauce'],bb:['뿌링뿌링소스','새콤한 뿌링클 소스',2500,'sauce'],garl:['스윗갈릭소스','마늘의 알싸함을 부드럽게',1500,'sauce']},
+SG:{potato:['wedge','kgam','cajun','pg'],ball:['cb','dal'],tteok:['tteok','rose'],meal:['rice','bun']},
 SR:{crisp:['tteok','cb','muu'],sweet:['wedge','cajun','muu'],hot:['dal','cajun','muu'],cheese:['dal','pg','rose']},
 SC:{crisp:['hab','yangs','must'],sweet:['pa','hby','must'],hot:['hby','pa','olive'],cheese:['ara','hab','bb']},
 LUCK:{beer:['시원한 한잔에 바삭한 한 조각, 오늘 고생한 만큼 맛있는 날입니다.','첫 잔 비우기 전에 치킨 식히기','퇴근 후 첫 잔'],family:['둘러앉아 나눠 먹을수록 웃음이 커지는 날입니다.','마지막 한 조각을 두고 눈치 보기','온 가족 저녁 식탁'],night:['출출한 밤, 고민은 짧게 맛은 길게! 먹을 복이 열린 날입니다.','배고플 때 메뉴 오래 고민하기','밤 9시 이후'],none:['직접 고른 맛이 최고의 행운입니다. 오늘 선택은 틀림없습니다.','고른 뒤에 또 고민하기','지금 바로']},
