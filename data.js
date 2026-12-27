@@ -35,7 +35,7 @@ Q:[
 {k:'taste',lab:'맛/결',h:'어떤 맛이 당기세요?',g:'전방에 맛 갈림길! 사진 보고 고르세요.',o:[['crisp','바삭·담백','후라이드, 콰삭킹','fried'],['sweet','단짠·시즈닝','뿌링클, 골드킹, 맛초킹','bburinkle'],['hot','매콤·양념','알싹킹, 레드킹, 양념킹','red'],['cheese','치즈·고소','모짜, 치즈 시즈닝','mozza']]},
 {k:'when',lab:'상황',h:'어떤 자리예요?',g:'거의 다 왔어요. 상황만 고르면 끝!',o:[['beer','맥주 안주','시원한 한잔과','beer'],['family','아이·가족','덜 맵고 편하게','family'],['night','야식','늦은 밤 출출할 때','moon']]}],
 score(x,a){let s=x.t[a.taste]?x.t[a.taste]*8:-99;
-  if(x.w.includes(a.when))s+=4;if(a.when==='family')s-=x.heat*4;
+  if(x.w.includes(a.when))s+=4;if(a.when==='family')s-=x.heat*6;
   if(a.ppl==='party'&&x.party)s+=3;if(a.ppl==='solo'&&x.p.some(o=>o[0]==='boneless'))s+=1;return s},
 pickOpt:(x,a)=>(a.ppl==='solo'||a.when==='family')&&x.p.some(o=>o[0]==='boneless')?'boneless':x.p[0][0],
 plan(x,a){const fam=a.taste&&x.t[a.taste]?a.taste:Object.entries(x.t).filter(e=>e[0]!=='new').sort((p,q)=>q[1]-p[1])[0][0],SD=PICK.SD;
