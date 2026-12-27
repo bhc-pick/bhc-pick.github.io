@@ -5,8 +5,13 @@
 const P=(w,b,l)=>[['whole','뼈 · 한 마리','한 마리',w,'뼈'],...(b?[['boneless','순살','순살 하나',b,'순살']]:[]),...(l?[['legs','뼈 · 콤보·윙·스틱','콤보 하나',l,'뼈·콤보']]:[])];
 const PICK={
 title:'<span>오늘의</span><span>bhc <i>PICK</i></span>',subtitle:'bhc 맛의 내비게이션',lead:['인원·맛 성향만 고르면','메인, 소스, 사이드 조합까지 바로 정해드려요.'],hello:'오늘의 비에이치씨 픽. 안내 시작을 눌러 주세요.',
-guide:{home:'g_basic',move:'g_basic',done:'g_hen',alt:'길을 안내하는 뿌링이'},goal:'gold',wide:1,site:['bhc 홈페이지 열기','https://www.bhc.co.kr'],
-cta:'이 조합으로 골라줘',tasteKey:'taste',luckKey:'when',luckTitle:'재미로 보는 오늘의 치킨 운세',
+guide:{home:'g_basic',move:'g_basic',done:'g_hen',alt:'길을 안내하는 뿌링이'},goal:'gold',wide:1,site:null,
+// bhc 공식 앱 연결 링크 (bhc 홈페이지의 'bhc APP' 버튼과 같은 Airbridge 링크). 앱이 있으면 앱이 열리고, 없으면 설치 화면으로 갑니다.
+// PICK 전용 링크나 메뉴별 딥링크를 받으면 link를 바꾸거나, 메뉴마다 app:'링크'를 넣으면 됩니다.
+app:{link:'https://abr.ge/uby3lu',label:'bhc 앱에서 바로 주문하기',note:'누르면 주문 메모가 복사되고 bhc 앱이 열려요. 앱이 없으면 설치 화면으로 연결돼요.'},
+cta:'이 조합으로 골라줘',tasteKey:'taste',luckKey:'when',luckTitle:'뿌링이가 알려 주는 오늘의 치킨 운세',
+// 결과가 나올 때 뿌링이가 마법의 뿌링뿌링 가루를 뿌리는 연출
+reveal:{img:'g_basic',text:'뿌링뿌링~ 마법가루 솔솔!',colors:['#ffffff','#fff3c4','#ffe27a','#f5b117','#fac600']},
 note:'일부 매장·배달권·시즌에 따라 판매 메뉴, 구성, 가격이 다를 수 있습니다. 알레르기가 있으면 주문 전에 매장에 확인해 주세요.',
 HEAT:['안 매운 편','살짝 매콤','매워요'],
 T:{crisp:'바삭·담백',sweet:'단짠·시즈닝',hot:'매콤·양념',cheese:'치즈·고소',new:'신제품'},
