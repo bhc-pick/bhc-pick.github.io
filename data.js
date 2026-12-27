@@ -5,7 +5,7 @@
 const P=(w,b,l)=>[['whole','뼈 · 한 마리','한 마리',w,'뼈'],...(b?[['boneless','순살','순살 하나',b,'순살']]:[]),...(l?[['legs','뼈 · 콤보·윙·스틱','콤보 하나',l,'뼈·콤보']]:[])];
 const PICK={
 title:'<span>오늘의</span><span>bhc <i>PICK</i></span>',subtitle:'bhc 맛의 내비게이션',lead:['인원·맛 성향만 고르면','메인, 소스, 사이드 조합까지 바로 정해드려요.'],hello:'오늘의 비에이치씨 픽. 안내 시작을 눌러 주세요.',
-guide:{home:'g_basic',move:'g_basic',done:'g_hen',alt:'길을 안내하는 뿌링이'},goal:'gold',wide:1,site:null,
+guide:{home:'g_basic',move:'g_basic',done:'g_hen',alt:'길을 안내하는 뿌링이'},goal:'kwasak',wide:1,site:null,
 // bhc 공식 앱 연결 링크 (bhc 홈페이지의 'bhc APP' 버튼과 같은 Airbridge 링크). 앱이 있으면 앱이 열리고, 없으면 설치 화면으로 갑니다.
 // PICK 전용 링크나 메뉴별 딥링크를 받으면 link를 바꾸거나, 메뉴마다 app:'링크'를 넣으면 됩니다.
 app:{link:'https://m.site.naver.com/1C45L',stores:{ios:'https://apps.apple.com/kr/app/id6740256361',android:'https://play.google.com/store/apps/details?id=com.foodtechkorea.bhc'},label:'bhc 앱에서 바로 주문하기',note:'누르면 주문 메모가 복사되고 bhc 앱으로 이동해요. 앱에서 할인쿠폰 받아 주문해 보세요!'},
