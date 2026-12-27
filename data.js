@@ -8,7 +8,7 @@ title:'<span>오늘의</span><span>bhc <i>PICK</i></span>',subtitle:'bhc 맛의 
 guide:{home:'g_basic',move:'g_basic',done:'g_hen',alt:'길을 안내하는 뿌링이'},goal:'gold',wide:1,site:null,
 // bhc 공식 앱 연결 링크 (bhc 홈페이지의 'bhc APP' 버튼과 같은 Airbridge 링크). 앱이 있으면 앱이 열리고, 없으면 설치 화면으로 갑니다.
 // PICK 전용 링크나 메뉴별 딥링크를 받으면 link를 바꾸거나, 메뉴마다 app:'링크'를 넣으면 됩니다.
-app:{link:'https://m.site.naver.com/1C45L',label:'bhc 앱에서 바로 주문하기',note:'누르면 주문 메모가 복사되고 bhc 앱으로 이동해요. 앱에서 할인쿠폰 받아 주문해 보세요!'},
+app:{link:'https://m.site.naver.com/1C45L',stores:{ios:'https://apps.apple.com/kr/app/id6740256361',android:'https://play.google.com/store/apps/details?id=com.foodtechkorea.bhc'},label:'bhc 앱에서 바로 주문하기',note:'누르면 주문 메모가 복사되고 bhc 앱으로 이동해요. 앱에서 할인쿠폰 받아 주문해 보세요!'},
 cta:'이 조합으로 골라줘',tasteKey:'taste',luckKey:'when',luckTitle:'뿌링이가 알려 주는 오늘의 치킨 운세',
 // 결과가 나올 때 뿌링이가 마법의 뿌링뿌링 가루를 뿌리는 연출
 saju:{seer:'g_basic',who:'뿌링이 도사가 풀어 본',title:'오늘의 치킨 운세',wait:'뿌링이 도사가 오늘의 치킨 운세를 보는 중',stamp:'大吉',stampSub:'맛운',stampLabel:'맛운 대길',bars:['식욕운','만족운','웃음운'],fine:'재미로 보는 운세예요',pairDef:'콜라 한 잔'},
